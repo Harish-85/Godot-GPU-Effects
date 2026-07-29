@@ -198,7 +198,6 @@ vec4 RayTrace(Ray initialRay,Light light, int maxDepth) {
         currentRay.origin = bestHit.hitPoint + bestHit.normal * 0.001;
         currentRay.dir = reflect(currentRay.dir, bestHit.normal) ;
     }
-
     return totalColor;
 }
 
