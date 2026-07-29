@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://ca3hrwe4fkfp1"
+path="res://.godot/imported/RaytracerCompute.glsl-de9a4387395235b9b1fe9e10f1bde232.res"
+
+[deps]
+
+source_file="res://RayTracer/RaytracerCompute.glsl"
+dest_files=["res://.godot/imported/RaytracerCompute.glsl-de9a4387395235b9b1fe9e10f1bde232.res"]
+
+[params]
+

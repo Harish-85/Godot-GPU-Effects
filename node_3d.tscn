@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dinolviebx5hj"]
+
+[ext_resource type="Script" uid="uid://c7wtcncggoucy" path="res://RayTracer/RayTracingCompositor.cs" id="1_a202f"]
+[ext_resource type="Script" uid="uid://bb0dfdkawf5s0" path="res://Common/FreeLookCamera.cs" id="1_noarx"]
+[ext_resource type="Script" uid="uid://csehcuj18uagf" path="res://RayTracer/RaytracedSphere.cs" id="3_a0tk4"]
+
+[sub_resource type="Environment" id="Environment_a202f"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_a202f"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("1_a202f")
+metadata/_custom_type_script = "uid://c7wtcncggoucy"
+
+[sub_resource type="Compositor" id="Compositor_0o2x3"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_a202f")])
+
+[node name="Node3D" type="Node3D" unique_id=1119576540]
+
+[node name="FreeLookCamera" type="Camera3D" parent="." unique_id=317651519]
+script = ExtResource("1_noarx")
+metadata/_custom_type_script = "uid://bb0dfdkawf5s0"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1525273604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.7783172)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=535298828]
+environment = SubResource("Environment_a202f")
+compositor = SubResource("Compositor_0o2x3")
+
+[node name="RaytracedSphere" type="Node3D" parent="." unique_id=123545634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.353496)
+script = ExtResource("3_a0tk4")
+_radius = 1.0
+_color = Color(0.53333336, 0.4117647, 0, 1)
+metadata/_custom_type_script = "uid://csehcuj18uagf"
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="RaytracedSphere" unique_id=2087439019]
+
+[node name="RaytracedSphere2" type="Node3D" parent="." unique_id=1655434689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6559405, -0.19201756, -3.4599175)
+script = ExtResource("3_a0tk4")
+_radius = 1.0
+_color = Color(0.12941177, 0.63529414, 0.67058825, 1)
+metadata/_custom_type_script = "uid://csehcuj18uagf"
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="RaytracedSphere2" unique_id=660783884]
+
+[node name="RaytracedSphere3" type="Node3D" parent="." unique_id=1570360177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5339184, 0, -2.217132)
+script = ExtResource("3_a0tk4")
+_radius = 1.0
+_color = Color(0, 0.4117647, 0.07058824, 1)
+metadata/_custom_type_script = "uid://csehcuj18uagf"
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="RaytracedSphere3" unique_id=1431992052]
+
+[node name="RaytracedSphere4" type="Node3D" parent="." unique_id=121196942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.158, -505, 0.943)
+script = ExtResource("3_a0tk4")
+_radius = 500.0
+_color = Color(0.59653896, 0.6393406, 0.6048134, 1)
+metadata/_custom_type_script = "uid://csehcuj18uagf"
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="RaytracedSphere4" unique_id=21126986]
+
+[node name="Node3D" type="Node3D" parent="." unique_id=403295675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 10, 10)
